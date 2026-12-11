@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+/vendor/
+/runs/
+data/
+*.mp4
+*.npz
+*.onnx
+*.pt
+*.pth
+*.partial
+*.log
+*.jsonl
+*.zip
+faceforensics_download_v4.py
+.venv/
+.env

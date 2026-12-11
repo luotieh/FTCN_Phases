@@ -1,0 +1,45 @@
+format_version: 1
+boundary: REFLECT_101
+gray: RGB2GRAY
+first_video_frame: zero_and_mark_invalid
+normalization: train_valid_pixels_channel_zscore
+eps: 0.000001
+residual:
+  input_scale: 255.0
+flow:
+  algorithm: DualTVL1
+  units: crop_pixels_per_frame
+  tau: 0.25
+  lambda: 0.15
+  theta: 0.3
+  scales: 5
+  warpings: 5
+  epsilon: 0.01
+  inner_iterations: 30
+  outer_iterations: 10
+  scale_step: 0.8
+  gamma: 0.0
+  median_filtering: 5
+  use_initial_flow: false
+gradient:
+  sobel_ksize: 3
+  gray_scale: 255.0
+phase:
+  wavelengths: [4.0, 8.0]
+  orientations_deg: [0, 45, 90, 135]
+  sigma_to_wavelength: 0.56
+  gamma: 0.5
+  half_width_in_sigma: 3.0
+  min_weight_sum: 0.001
+  min_confidence: 0.15
+physical:
+  landmark_model: YuNet_2023mar
+  stable_point_indices: [0, 1, 2]
+  stable_points: [right_eye_center, left_eye_center, nose_tip]
+  min_face_score: 0.75
+  min_inlier_fraction: 1.0
+  max_reprojection_error_px: 2.0
+  ransac_max_iters: 100
+  ransac_confidence: 0.99
+  refine_iters: 10
+  allowed_scale_range: [0.8, 1.25]
